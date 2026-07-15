@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALUS — Proteção ativa, nunca vigilância</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="#top" class="brand">
+      <span class="brand__ring" aria-hidden="true">
+        <img src="salus-logo.png" alt="">
+      </span>
+      SALUS
+    </a>
+    <nav class="topnav">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#perfis">Painéis por perfil</a>
+      <a href="#etica">Diferencial ético</a>
+      <a href="#nr1">NR‑1</a>
+      <a href="#cadastro">Meu cadastro</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Monitoramento de saúde ocupacional · NR‑1</p>
+      <h1 class="hero__title">
+        Ela sente o turno.<br>
+        <span class="hero__title-accent">Ninguém vê quem sentiu.</span>
+      </h1>
+      <p class="hero__lede">
+        SALUS lê sinais vitais e de estresse durante o expediente e devolve alertas
+        para quem os sentiu — e para a empresa, apenas o clima da equipe, nunca o nome
+        de quem está mal.
+      </p>
+      <div class="hero__cta-row">
+        <a href="#perfis" class="btn btn--primary">Ver painel por perfil</a>
+        <a href="#etica" class="btn btn--ghost">Como protegemos os dados</a>
+      </div>
+    </div>
+    <div class="hero__vitals" id="heroVitals" aria-hidden="true">
+      <svg class="pulse-line" viewBox="0 0 600 160" preserveAspectRatio="none">
+        <path id="pulsePath" class="pulse-path" d="M0,80 L120,80 L145,30 L170,130 L195,80 L340,80 L365,45 L390,115 L415,80 L600,80"/>
+        <circle class="pulse-glow" r="9">
+          <animateMotion dur="3s" repeatCount="indefinite" rotate="0" calcMode="linear">
+            <mpath href="#pulsePath"></mpath>
+          </animateMotion>
+        </circle>
+        <circle class="pulse-dot" r="4.5">
+          <animateMotion dur="3s" repeatCount="indefinite" rotate="0" calcMode="linear">
+            <mpath href="#pulsePath"></mpath>
+          </animateMotion>
+        </circle>
+      </svg>
+      <div class="vital-chip vital-chip--1"><span class="vital-chip__label">FC</span><span class="vital-chip__value" id="heroFC">78</span></div>
+      <div class="vital-chip vital-chip--2"><span class="vital-chip__label">Estresse</span><span class="vital-chip__value" id="heroEstresse">baixo</span></div>
+      <div class="vital-chip vital-chip--3"><span class="vital-chip__label">Pausa sugerida</span><span class="vital-chip__value">14:30</span></div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" class="flow">
+    <div class="section-head">
+      <p class="eyebrow">Do pulso ao painel</p>
+      <h2>Três paradas. Uma regra fixa: o indivíduo some antes de chegar na liderança.</h2>
+    </div>
+
+    <div class="flow__track">
+      <article class="flow__stop">
+        <div class="flow__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="8"/><circle cx="24" cy="24" r="6"/></svg>
+        </div>
+        <h3>A pulseira</h3>
+        <p>Frequência cardíaca, variabilidade (estresse), temperatura corporal, atividade e
+        detecção de quedas — captados o turno inteiro, direto no pulso.</p>
+        <p class="flow__stop-note">Três toques seguidos em um ponto específico da pulseira
+        disparam, de forma discreta, um alerta de assédio — sem tela, sem som, sem chamar
+        atenção de quem está por perto.</p>
+      </article>
+
+      <div class="flow__arrow" aria-hidden="true">→</div>
+
+      <article class="flow__stop">
+        <div class="flow__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 4 L44 14 V26 C44 36 35 43 24 46 C13 43 4 36 4 26 V14 Z"/></svg>
+        </div>
+        <h3>O aplicativo do trabalhador</h3>
+        <p>Analisa em tempo real e alerta a própria pessoa — "pausa recomendada",
+        "sinais de fadiga" — antes de qualquer outra coisa acontecer.</p>
+      </article>
+
+      <div class="flow__arrow" aria-hidden="true">→</div>
+
+      <article class="flow__stop">
+        <div class="flow__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="6" y="28" width="7" height="14"/><rect x="20.5" y="18" width="7" height="24"/><rect x="35" y="8" width="7" height="34"/></svg>
+        </div>
+        <h3>O relatório agregado</h3>
+        <p>Só indicadores por equipe chegam à empresa — % em sobrecarga, tendência da
+        semana. Nunca um nome, nunca um rosto.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PERFIS / DASHBOARDS -->
+  <section id="perfis" class="profiles">
+    <div class="section-head">
+      <p class="eyebrow">Um painel sob medida por perfil</p>
+      <h2>Cada função enxerga exatamente o que precisa — e nada além disso.</h2>
+      <p class="section-note">Troque de perfil abaixo. Toda tela é agregada por equipe ou setor.
+      Nenhuma tela nomeia colaboradores.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Selecionar perfil">
+      <button class="tab" role="tab" aria-selected="true" data-profile="lideranca">Liderança</button>
+      <button class="tab" role="tab" aria-selected="false" data-profile="compliance">Compliance / Jurídico</button>
+      <button class="tab" role="tab" aria-selected="false" data-profile="rh">RH &amp; Gestão de Pessoas</button>
+      <button class="tab" role="tab" aria-selected="false" data-profile="trabalhador">Trabalhador</button>
+    </div>
+
+    <!-- LIDERANÇA -->
+    <div class="panel" data-panel="lideranca">
+      <div class="panel__intro">
+        <h3>Clima da equipe, não humor de ninguém</h3>
+        <p>O gestor enxerga a temperatura do setor para agir sobre carga de trabalho e
+        escala — nunca sobre uma pessoa específica.</p>
+      </div>
+      <div class="cards">
+        <div class="card card--gauge">
+          <div class="gauge" data-value="23" data-tone="watch">
+            <svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-fill" cx="60" cy="60" r="50"/></svg>
+            <span class="gauge-num">23%</span>
+          </div>
+          <p class="card__label">Equipe em sobrecarga esta semana</p>
+          <p class="card__sub">Setor: Logística — Turno B</p>
+        </div>
+        <div class="card">
+          <p class="card__eyebrow">Tendência de 7 dias</p>
+          <svg class="sparkline" viewBox="0 0 200 60" preserveAspectRatio="none">
+            <polyline points="0,45 30,42 60,38 90,30 120,33 150,20 180,16 200,14"/>
+          </svg>
+          <p class="card__sub card__sub--up">↑ estresse médio subindo desde quarta</p>
+        </div>
+        <div class="card card--list">
+          <p class="card__eyebrow">Recomendações para o gestor</p>
+          <ul>
+            <li>Reavaliar escala do Turno B na quinta e sexta</li>
+            <li>Considerar pausa extra no pico das 15h–16h</li>
+            <li>Sem indicação de qualquer colaborador específico</li>
+          </ul>
+        </div>
+      </div>
+      <p class="panel__disclaimer">Esta tela nunca mostra quem está sobrecarregado — só quantos
+      e quando. Decisões de vigilância individual não são possíveis aqui, por desenho.</p>
+    </div>
+
+    <!-- COMPLIANCE -->
+    <div class="panel" data-panel="compliance" hidden>
+      <div class="panel__intro">
+        <h3>Dados preditivos, não contencioso</h3>
+        <p>Compliance enxerga padrões de risco psicossocial por setor a tempo de agir
+        preventivamente — antes que virem processo.</p>
+      </div>
+      <div class="cards">
+        <div class="card card--gauge">
+          <div class="gauge" data-value="61" data-tone="ok">
+            <svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-fill" cx="60" cy="60" r="50"/></svg>
+            <span class="gauge-num">61%</span>
+          </div>
+          <p class="card__label">Setores dentro do limite seguro de NR‑1</p>
+          <p class="card__sub">Base: todas as unidades monitoradas</p>
+        </div>
+        <div class="card card--list">
+          <p class="card__eyebrow">Riscos psicossociais identificados</p>
+          <ul>
+            <li>Fábrica · Linha 2 — risco de fadiga acumulada (agregado)</li>
+            <li>Logística · Turno noturno — variabilidade de estresse elevada</li>
+            <li>Corporativo — dentro da normalidade</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card__eyebrow">Trilha de auditoria</p>
+          <p class="card__sub">Consentimento ativo: 100% dos monitorados</p>
+          <p class="card__sub">Acesso a dado individual: 0 solicitações neste mês</p>
+        </div>
+      </div>
+      <p class="panel__disclaimer">Este painel existe para prevenção educativa, não para
+      construção de caso contra colaboradores. Nenhum dado individual é exportável daqui.</p>
+    </div>
+
+    <!-- RH -->
+    <div class="panel" data-panel="rh" hidden>
+      <div class="panel__intro">
+        <h3>Conformidade com a NR‑1, sem dossiê de ninguém</h3>
+        <p>RH acompanha adequação regulatória e bem-estar organizacional por meio de
+        indicadores agregados — a base para ação, não para avaliação de desempenho.</p>
+      </div>
+      <div class="cards">
+        <div class="card card--gauge">
+          <div class="gauge" data-value="87" data-tone="ok">
+            <svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-fill" cx="60" cy="60" r="50"/></svg>
+            <span class="gauge-num">87%</span>
+          </div>
+          <p class="card__label">Adesão voluntária ao monitoramento</p>
+          <p class="card__sub">Consentimento renovável a qualquer momento</p>
+        </div>
+        <div class="card card--list">
+          <p class="card__eyebrow">Checklist NR‑1</p>
+          <ul>
+            <li>✔ Avaliação de risco psicossocial documentada</li>
+            <li>✔ Plano de ação por setor atualizado</li>
+            <li>◐ Treinamento de lideranças em andamento</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card__eyebrow">Uso proibido</p>
+          <p class="card__sub">Dados nunca alimentam avaliação de desempenho ou punição —
+          bloqueado por política, não por boa vontade.</p>
+        </div>
+      </div>
+      <p class="panel__disclaimer">RH vê o suficiente para agir sobre condições de trabalho —
+      nunca o suficiente para julgar uma pessoa.</p>
+    </div>
+
+    <!-- TRABALHADOR -->
+    <div class="panel" data-panel="trabalhador" hidden>
+      <div class="panel__intro">
+        <h3>O único painel com dados individuais é o seu</h3>
+        <p>Você é a única pessoa que vê os seus próprios sinais em tempo real — e a única
+        que decide o que a empresa recebe, se é que recebe algo.</p>
+      </div>
+      <div class="cards">
+        <div class="card card--gauge">
+          <div class="gauge" data-value="34" data-tone="watch">
+            <svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-fill" cx="60" cy="60" r="50"/></svg>
+            <span class="gauge-num">34%</span>
+          </div>
+          <p class="card__label">Seu nível de estresse agora</p>
+          <p class="card__sub">Só você vê este número</p>
+        </div>
+        <div class="card card--list">
+          <p class="card__eyebrow">Alertas de hoje</p>
+          <ul>
+            <li>10:40 — Frequência cardíaca elevada, considere pausa</li>
+            <li>13:15 — Boa recuperação após o almoço</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card__eyebrow">Seu consentimento</p>
+          <p class="card__sub">Compartilhando apenas indicador agregado da equipe</p>
+          <button class="btn btn--tiny">Revisar o que compartilho</button>
+        </div>
+      </div>
+
+      <!-- SIMULADOR DE PICO DE ESTRESSE -->
+      <div class="stress-sim" id="stressSimBlock">
+        <div class="stress-sim__text">
+          <h4>Quer ver como funciona um alerta?</h4>
+          <p>Simule um pico de estresse e veja exatamente o que você — só você — receberia.</p>
+          <span class="stress-sim__status" id="stressSimStatus" hidden>● Simulação em andamento</span>
+        </div>
+        <button id="btnSimularEstresse" class="btn btn--stress" type="button"
+          data-label-start="Simular pico de estresse" data-label-stop="Interromper simulação">
+          Simular pico de estresse
+        </button>
+      </div>
+
+      <!-- SIMULADOR DE ALERTA DE ASSÉDIO (TOQUE TRIPLO) -->
+      <div class="stress-sim stress-sim--sos" id="sosSimBlock">
+        <div class="stress-sim__text">
+          <h4>Toque triplo na pulseira</h4>
+          <p>Três toques seguidos em um ponto específico da pulseira disparam um alerta
+          discreto de assédio — sem abrir tela, sem som, sem avisar quem está por perto.</p>
+          <span class="stress-sim__status stress-sim__status--sos" id="sosSimStatus" hidden>● Alerta em andamento</span>
+        </div>
+        <button id="btnSimularAssedio" class="btn btn--sos" type="button"
+          data-label-start="Simular toque triplo" data-label-stop="Interromper simulação">
+          Simular toque triplo
+        </button>
+      </div>
+
+      <p class="panel__disclaimer">Este é o único lugar do sistema onde "eu" aparece. Em todas
+      as outras telas, você é parte de uma média.</p>
+    </div>
+  </section>
+
+  <!-- ÉTICA -->
+  <section id="etica" class="ethics">
+    <div class="section-head section-head--light">
+      <p class="eyebrow">Diferencial ético</p>
+      <h2>O chefe enxerga o clima. Ninguém enxerga a pessoa.</h2>
+    </div>
+    <div class="ethics__grid">
+      <article class="ethic">
+        <span class="ethic__mark">01</span>
+        <h3>Consentimento, sempre</h3>
+        <p>Nenhum dado é coletado sem que o trabalhador consinta — e o consentimento pode
+        ser revisto a qualquer momento.</p>
+      </article>
+      <article class="ethic">
+        <span class="ethic__mark">02</span>
+        <h3>Criptografia de ponta a ponta</h3>
+        <p>Da pulseira ao servidor, os dados trafegam e são armazenados criptografados.</p>
+      </article>
+      <article class="ethic">
+        <span class="ethic__mark">03</span>
+        <h3>Acesso individual restrito</h3>
+        <p>Dados pessoais são visíveis apenas ao próprio trabalhador e à equipe de saúde
+        autorizada — nunca à liderança direta.</p>
+      </article>
+      <article class="ethic">
+        <span class="ethic__mark">04</span>
+        <h3>Agregação por padrão</h3>
+        <p>A empresa recebe só indicadores necessários à prevenção. Nunca um nome, nunca
+        um dado que sirva para punir ou avaliar desempenho.</p>
+      </article>
+      <article class="ethic ethic--sos">
+        <span class="ethic__mark">05</span>
+        <h3>Alerta discreto de assédio</h3>
+        <p>O toque triplo na pulseira não passa pela liderança direta. Ele vai só para um
+        canal confidencial, com pessoas treinadas para acolher e agir.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- NR-1 -->
+  <section id="nr1" class="nr1">
+    <div class="section-head">
+      <p class="eyebrow">Relação com a nova NR‑1</p>
+      <h2>Proteção que também protege quem lidera</h2>
+    </div>
+    <div class="nr1__grid">
+      <div class="nr1__item">
+        <h3>Identifica riscos psicossociais</h3>
+        <p>Antes que virem afastamento, acidente ou processo.</p>
+      </div>
+      <div class="nr1__item">
+        <h3>Previne acidentes por fadiga</h3>
+        <p>Alertas chegam a quem está exausto — no momento em que ainda dá para agir.</p>
+      </div>
+      <div class="nr1__item">
+        <h3>Promove saúde física e mental</h3>
+        <p>Pausas sugeridas na hora certa, não em uma revisão trimestral.</p>
+      </div>
+      <div class="nr1__item">
+        <h3>Decisões com dados, não com achismo</h3>
+        <p>E também protege a liderança de decisões baseadas em vigilância informal.</p>
+      </div>
+    </div>
+  <!-- CADASTRO / HISTÓRICO DO USUÁRIO -->
+  <section id="cadastro" class="registration">
+    <div class="section-head">
+      <p class="eyebrow">Seu cadastro, seu histórico</p>
+      <h2>Todo acontecimento registrado fica aqui — só você vê esta tela.</h2>
+      <p class="section-note">Este cadastro e o histórico abaixo ficam salvos apenas neste
+      navegador, no seu dispositivo. Nada aqui é enviado à empresa nem sai deste aparelho.</p>
+    </div>
+
+    <div class="registration__grid">
+      <!-- FORMULÁRIO -->
+      <div class="card card--form">
+        <p class="card__eyebrow">Dados do cadastro</p>
+        <form id="registrationForm" class="reg-form">
+          <label class="reg-field">
+            <span>Nome ou apelido</span>
+            <input type="text" id="regNome" name="regNome" placeholder="Como quer ser chamado(a)" autocomplete="off">
+          </label>
+          <label class="reg-field">
+            <span>Setor / turno</span>
+            <input type="text" id="regSetor" name="regSetor" placeholder="Ex.: Logística — Turno B" autocomplete="off">
+          </label>
+          <label class="reg-field">
+            <span>Contato de apoio (opcional)</span>
+            <input type="text" id="regContato" name="regContato" placeholder="Ramal, e-mail ou app interno" autocomplete="off">
+          </label>
+          <label class="reg-check">
+            <input type="checkbox" id="regConsentimento" name="regConsentimento">
+            <span>Autorizo o compartilhamento apenas do indicador agregado da minha equipe</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--full">Salvar cadastro</button>
+        </form>
+      </div>
+
+      <!-- RESUMO DO CADASTRO SALVO -->
+      <div class="card card--summary">
+        <p class="card__eyebrow">Cadastro atual</p>
+        <dl class="reg-summary" id="regSummary">
+          <div class="reg-summary__row"><dt>Nome</dt><dd id="sumNome">Ainda não informado</dd></div>
+          <div class="reg-summary__row"><dt>Setor / turno</dt><dd id="sumSetor">Ainda não informado</dd></div>
+          <div class="reg-summary__row"><dt>Contato de apoio</dt><dd id="sumContato">Ainda não informado</dd></div>
+          <div class="reg-summary__row"><dt>Consentimento</dt><dd id="sumConsentimento">Não concedido</dd></div>
+        </dl>
+        <button type="button" id="btnLimparCadastro" class="btn btn--ghost btn--full">Apagar meu cadastro</button>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO DE ACONTECIMENTOS -->
+    <div class="history">
+      <div class="history__head">
+        <p class="card__eyebrow">Histórico de acontecimentos</p>
+        <button type="button" id="btnLimparHistorico" class="btn btn--tiny btn--outline">Limpar histórico</button>
+      </div>
+      <div class="history__table-wrap">
+        <table class="history__table" id="historyTable">
+          <thead>
+            <tr>
+              <th>Quando</th>
+              <th>Acontecimento</th>
+              <th>Para onde foi</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr class="history__empty" id="historyEmptyRow">
+              <td colspan="3">Nenhum acontecimento registrado ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="panel__disclaimer">Simule um pico de estresse ou um toque triplo no painel do
+      Trabalhador para ver novos registros aparecerem aqui.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="brand brand--footer">
+      <span class="brand__ring" aria-hidden="true">
+        <img src="salus-logo.png" alt="">
+      </span>
+      SALUS
+    </span>
+    <p>Protótipo conceitual · Nenhum dado real de colaboradores é utilizado nesta página.</p>
+  </div>
+</footer>
+
+<!-- MODAL DE ALERTA DE ESTRESSE -->
+<div class="modal-overlay" id="stressModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stressModalTitle">
+    <span class="modal__badge"><span class="modal__badge-dot" aria-hidden="true"></span> Alerta pessoal</span>
+    <h3 id="stressModalTitle">Sinal de estresse elevado detectado.</h3>
+    <p class="modal__lede">Que tal uma pausa de 5 minutos? Isso fica só entre você e o app.</p>
+    <p class="modal__actions-label">O que pode ajudar agora</p>
+    <ul class="modal__actions">
+      <li>Pausar a tarefa atual e respirar fundo por 1 minuto (inspire em 4, segure 4, solte em 6)</li>
+      <li>Beber um copo de água e se afastar da estação de trabalho</li>
+      <li>Alongar pescoço, ombros e pulsos por alguns minutos</li>
+      <li>Dar uma volta curta, mesmo que só até o corredor</li>
+      <li>Se possível, avisar um colega que você vai fazer uma pausa rápida</li>
+    </ul>
+    <div class="modal__footer">
+      <p>Nada disso é enviado à empresa.</p>
+      <button class="btn btn--tiny" id="closeStressModal" type="button">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE ALERTA DE ASSÉDIO (TOQUE TRIPLO) -->
+<div class="modal-overlay" id="sosModal" aria-hidden="true">
+  <div class="modal modal--sos" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
+    <span class="modal__badge modal__badge--sos"><span class="modal__badge-dot" aria-hidden="true"></span> Alerta confidencial enviado</span>
+    <h3 id="sosModalTitle">Toque triplo detectado.</h3>
+    <p class="modal__lede">Seu alerta de assédio foi enviado, de forma silenciosa, para o
+    canal confidencial de apoio — não para sua liderança direta.</p>
+    <p class="modal__actions-label">O que acontece agora</p>
+    <ul class="modal__actions modal__actions--sos">
+      <li>Uma pessoa treinada do canal de apoio recebe o alerta com hora e local, sem detalhes do seu corpo ou expressão</li>
+      <li>Você pode ser contatado(a) de forma discreta para decidir os próximos passos, no seu tempo</li>
+      <li>Nenhuma tela acende, nenhum som toca — quem estiver perto de você não percebe nada</li>
+      <li>Se quiser, é possível pedir apoio imediato ou acompanhamento até um local seguro</li>
+      <li>O registro fica protegido e não é compartilhado com o gestor da sua área</li>
+    </ul>
+    <div class="modal__footer">
+      <p>Este canal é só seu. Você decide o que acontece depois.</p>
+      <button class="btn btn--tiny" id="closeSosModal" type="button">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
